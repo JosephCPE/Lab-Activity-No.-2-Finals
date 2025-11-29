@@ -1,0 +1,57 @@
+// Function to calculate factorial
+function calculateFactorial(num) {
+  if (num === 0 || num === 1) {
+    return 1;
+  }
+  
+  let factorial = 1;
+  for (let i = 2; i <= num; i++) {
+    factorial *= i;
+  }
+  return factorial;
+}
+
+// Function to generate multiplication table
+function generateMultiplicationTable(n) {
+  console.log("Multiplication Table:");
+  
+  // Nested loops to create the multiplication table
+  for (let i = 1; i <= n; i++) {
+    let row = "";
+    for (let j = 1; j <= n; j++) {
+      row += (i * j) + "  ";
+    }
+    console.log(row.trim());
+  }
+}
+
+// Function to display factorials
+function displayFactorials(n) {
+  console.log("\nFactorials:");
+  
+  for (let i = 1; i <= n; i++) {
+    const factorial = calculateFactorial(i);
+    console.log(`${i}! = ${factorial}`);
+  }
+}
+
+// Main program
+const readline = require('readline').createInterface({
+  input: process.stdin,
+  output: process.stdout
+});
+
+readline.question('Enter the number you want to generate: ', (input) => {
+  const n = Number(input);
+  
+  // Validate input
+  if (isNaN(n) || n <= 0) {
+    console.log("Please enter a valid positive number!");
+  } else {
+    console.log("Result:");
+    generateMultiplicationTable(n);
+    displayFactorials(n);
+  }
+  
+  readline.close();
+});

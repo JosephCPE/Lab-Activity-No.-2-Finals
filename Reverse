@@ -1,0 +1,28 @@
+
+function reverseName(name) {
+  
+    return name.trim().split("").reverse().join("");
+}
+
+
+function calculateAge(birthYear) {
+    const currentYear = new Date().getFullYear();
+    return currentYear - birthYear;
+}
+
+
+const fullName = prompt("Enter your full name:");
+const birthYearInput = prompt("Enter your birth year:");
+
+
+const birthYear = parseInt(birthYearInput);
+
+
+if (!fullName || isNaN(birthYear)) {
+    console.log("Invalid input. Please enter a valid name and birth year.");
+} else {
+    const reversed = reverseName(fullName);
+    const age = calculateAge(birthYear);
+
+    console.log(`\nResult:\nYour name is ${fullName.trim()} and its reversed version is ${reversed}. Your age is ${age} years old.`);
+}

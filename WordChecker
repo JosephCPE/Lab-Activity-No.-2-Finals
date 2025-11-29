@@ -1,0 +1,24 @@
+// Prompt user for input
+const readline = require('readline').createInterface({
+  input: process.stdin,
+  output: process.stdout
+});
+
+readline.question('Enter the number you want to check: ', (input) => {
+  // Convert input to a number
+  const number = Number(input);
+  
+  // Check if input is a valid number
+  if (isNaN(number)) {
+    console.log("Result:");
+    console.log("Jollibee");
+  } else if (number % 2 === 0) {
+    console.log("Result:");
+    console.log(`${number} -> Jolly`);
+  } else {
+    console.log("Result:");
+    console.log(`${number} -> Bee`);
+  }
+  
+  readline.close();
+});

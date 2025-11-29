@@ -1,0 +1,21 @@
+// Ask the user for a word
+const word = prompt("Enter the word you want to check:");
+
+// Function to check palindrome
+function isPalindrome(str) {
+    // Remove spaces and convert to lowercase
+    const cleaned = str.toLowerCase().replace(/\s+/g, "");
+    const reversed = cleaned.split("").reverse().join("");
+    return cleaned === reversed;
+}
+
+// Validate input
+if (!word) {
+    console.log("Please enter a valid word.");
+} else {
+    if (isPalindrome(word)) {
+        console.log(`The word ${word} is a palindrome!`);
+    } else {
+        console.log("The word you've entered is not a palindrome!");
+    }
+}
